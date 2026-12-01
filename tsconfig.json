@@ -1,12 +1,14 @@
 {
   "compilerOptions": {
-    "baseUrl": "./src",
-    "lib": ["ESNext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "paths": {
-      "@/utils/*": ["utils/*"]
-    }
+      "@/utils/*": ["./src/utils/*"]
+    },
+    "types": ["jest"],
+    "isolatedModules": true
   },
-  "extends": "@tsconfig/node22/tsconfig.json",
+  "extends": "@tsconfig/node26/tsconfig.json",
   "ts-node": {
     "require": ["tsconfig-paths/register"]
   }

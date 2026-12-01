@@ -5,6 +5,7 @@
   "repository": "https://github.com/bbush915/advent-of-code.git",
   "author": "Bryan Bush <bushb@umich.edu>",
   "private": "true",
+  "type": "module",
   "scripts": {
     "generate:day": "ts-node ./scripts/generate-day.ts",
     "generate:year": "ts-node ./scripts/generate-year.ts",
@@ -16,17 +17,18 @@
     "test": "jest"
   },
   "devDependencies": {
-    "@tsconfig/node22": "22.0.0",
+    "@tsconfig/node26": "26.0.2",
     "@types/command-line-args": "5.2.3",
-    "@types/jest": "29.5.14",
-    "@types/node": "22.10.7",
-    "axios": "1.7.9",
-    "command-line-args": "6.0.1",
-    "dotenv": "16.4.7",
-    "jest": "29.7.0",
-    "ts-jest": "29.2.5",
+    "@types/jest": "30.0.0",
+    "@types/node": "26.6.11",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "axios": "1.21.1",
+    "command-line-args": "6.0.2",
+    "dotenv": "18.0.10",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
     "tsconfig-paths": "4.2.0",
-    "typescript": "5.7.3"
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }
