@@ -1,12 +1,10 @@
 {
   "compilerOptions": {
     "module": "esnext",
-    "moduleResolution": "bundler",
     "paths": {
       "@/utils/*": ["./src/utils/*"]
     },
-    "types": ["jest"],
-    "isolatedModules": true
+    "types": ["jest"]
   },
   "extends": "@tsconfig/node26/tsconfig.json",
   "ts-node": {

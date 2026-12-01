@@ -4,7 +4,7 @@ import { pathsToModuleNameMapper } from "ts-jest";
 import tsConfig from "./tsconfig.json" with { type: "json" };
 
 const config: JestConfigWithTsJest = {
-  preset: "ts-jest/presets/default-esm",
+  preset: "ts-jest",
   testEnvironment: "node",
   moduleNameMapper: pathsToModuleNameMapper(tsConfig.compilerOptions.paths, {
     prefix: "<rootDir>/",

@@ -5,15 +5,14 @@
   "repository": "https://github.com/bbush915/advent-of-code.git",
   "author": "Bryan Bush <bushb@umich.edu>",
   "private": "true",
-  "type": "module",
   "scripts": {
-    "generate:day": "ts-node ./scripts/generate-day.ts",
-    "generate:year": "ts-node ./scripts/generate-year.ts",
-    "download:input": "ts-node ./scripts/download-input.ts",
-    "run:day": "ts-node ./scripts/run-day.ts",
-    "run:year": "ts-node ./scripts/run-year.ts",
-    "run:all": "ts-node ./scripts/run-all.ts",
-    "submit": "ts-node ./scripts/submit-answer.ts",
+    "generate:day": "tsx ./scripts/generate-day.ts",
+    "generate:year": "tsx ./scripts/generate-year.ts",
+    "download:input": "tsx ./scripts/download-input.ts",
+    "run:day": "tsx ./scripts/run-day.ts",
+    "run:year": "tsx ./scripts/run-year.ts",
+    "run:all": "tsx ./scripts/run-all.ts",
+    "submit": "tsx ./scripts/submit-answer.ts",
     "test": "jest"
   },
   "devDependencies": {
@@ -27,8 +26,8 @@
     "dotenv": "18.0.10",
     "jest": "30.5.2",
     "ts-jest": "29.4.15",
-    "ts-node": "10.9.2",
     "tsconfig-paths": "4.2.0",
+    "tsx": "4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }
