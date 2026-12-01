@@ -5,16 +5,12 @@
       "name": "Debug",
       "type": "node",
       "request": "launch",
-      "args": ["scripts/run-day"],
-      "runtimeArgs": [
-        "--nolazy",
-        "-r",
-        "ts-node/register",
-        "-r",
-        "dotenv/config"
-      ],
+      "program": "${workspaceFolder}/scripts/run-day.ts",
+      "runtimeArgs": ["--nolazy", "--import", "tsx", "-r", "dotenv/config"],
       "sourceMaps": true,
-      "cwd": "${workspaceRoot}"
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**", "${workspaceFolder}/node_modules/**"]
     }
   ]
 }
