@@ -41,6 +41,10 @@ export function part2() {
   for (let i = 0; i < WAYPOINTS.length; i++) {
     const waypoint = lpr(-i, WAYPOINTS.length);
 
+    if (!frequencyLookup.has(waypoint)) {
+      continue;
+    }
+
     distance +=
       WAYPOINTS.length * ((frequencyLookup.get(waypoint) ?? 0) - 1) +
       lpr(waypoint - location - 1, WAYPOINTS.length) +
