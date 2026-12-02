@@ -46,7 +46,7 @@ export function part2() {
     }
 
     distance +=
-      WAYPOINTS.length * ((frequencyLookup.get(waypoint) ?? 0) - 1) +
+      WAYPOINTS.length * (frequencyLookup.get(waypoint)! - 1) +
       lpr(waypoint - location - 1, WAYPOINTS.length) +
       1;
     location = waypoint;
