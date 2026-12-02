@@ -38,26 +38,14 @@ export function part2() {
   let distance = 0;
   let location = 0;
 
-  while (true) {
-    let waypoint: number | undefined;
+  for (let i = 0; i < WAYPOINTS.length; i++) {
+    const waypoint = lpr(-i, WAYPOINTS.length);
 
-    for (let i = 0; i < WAYPOINTS.length; i++) {
-      const waypoint_ = lpr(location - i, WAYPOINTS.length);
-
-      if ((frequencyLookup.get(waypoint_) ?? 0) > 0) {
-        waypoint = waypoint_;
-        break;
-      }
-    }
-
-    if (waypoint === undefined) {
-      break;
-    }
-
-    distance += lpr(waypoint - location - 1, WAYPOINTS.length) + 1;
+    distance +=
+      WAYPOINTS.length * ((frequencyLookup.get(waypoint) ?? 0) - 1) +
+      lpr(waypoint - location - 1, WAYPOINTS.length) +
+      1;
     location = waypoint;
-
-    frequencyLookup.set(location, frequencyLookup.get(location)! - 1);
   }
 
   return distance;
