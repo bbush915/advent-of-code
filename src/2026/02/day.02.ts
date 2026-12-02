@@ -1,30 +1,27 @@
 import fs from "fs";
 
-import "@/utils/array";
 import { lpr } from "@/utils/number";
+
+const WAYPOINTS = ["r", "o", "y", "g", "b", "v"];
 
 function parseInput() {
   return fs
     .readFileSync("src/inputs/2026/02/day.02.input.txt")
     .toString()
     .trim()
-    .split("");
+    .split("")
+    .map((x) => WAYPOINTS.indexOf(x));
 }
-
-const characters = ["r", "o", "y", "g", "b", "v"];
 
 export function part1() {
   const program = parseInput();
 
   let distance = 0;
-  let index = 0;
+  let location = 0;
 
-  for (const character of program) {
-    const cur = index;
-    const nex = characters.indexOf(character);
-
-    index = nex;
-    distance += lpr(nex - cur - 1, characters.length) + 1;
+  for (const waypoint of program) {
+    distance += lpr(waypoint - location - 1, WAYPOINTS.length) + 1;
+    location = waypoint;
   }
 
   return distance;
@@ -33,36 +30,34 @@ export function part1() {
 export function part2() {
   const program = parseInput();
 
-  const countLookup = program.reduce(
-    (lookup, character) =>
-      lookup.set(character, (lookup.get(character) ?? 0) + 1),
-    new Map<string, number>(),
+  const frequencyLookup = program.reduce(
+    (lookup, waypoint) => lookup.set(waypoint, (lookup.get(waypoint) ?? 0) + 1),
+    new Map<number, number>(),
   );
 
   let distance = 0;
-  let index = 0;
+  let location = 0;
 
-  for (const _ of program) {
-    const cur = index;
+  while (true) {
+    let waypoint: number | undefined;
 
-    countLookup.set(
-      characters[cur],
-      (countLookup.get(characters[cur]) ?? 0) - 1,
-    );
+    for (let i = 0; i < WAYPOINTS.length; i++) {
+      const waypoint_ = lpr(location - i, WAYPOINTS.length);
 
-    let nex = cur;
-
-    for (let i = 0; i < characters.length; i++) {
-      if (
-        (countLookup.get(characters[lpr(cur - i, characters.length)]) ?? 0) > 0
-      ) {
-        nex = lpr(cur - i, characters.length);
+      if ((frequencyLookup.get(waypoint_) ?? 0) > 0) {
+        waypoint = waypoint_;
         break;
       }
     }
 
-    index = nex;
-    distance += lpr(nex - cur - 1, characters.length) + 1;
+    if (waypoint === undefined) {
+      break;
+    }
+
+    distance += lpr(waypoint - location - 1, WAYPOINTS.length) + 1;
+    location = waypoint;
+
+    frequencyLookup.set(location, frequencyLookup.get(location)! - 1);
   }
 
   return distance;
