@@ -1,37 +1,69 @@
 import fs from "fs";
 
-import "@/utils/array";
+import { toKey } from "@/utils/common";
+
+enum Cell {
+  TREE = "#",
+  GROUND = ".",
+}
 
 function parseInput() {
-  return fs
+  const grid = fs
     .readFileSync("src/inputs/2026/03/day.03.input.txt")
     .toString()
     .trim()
     .split("\n")
-    .map((x) => x.split(""));
-}
+    .map((x) => x.split("") as Cell[]);
 
-export function part1() {
-  const grid = parseInput();
-
-  let count = 0;
+  const trees: [number, number][] = [];
+  const lookup = new Set<string>();
 
   for (let i = 0; i < grid.length; i++) {
     for (let j = 0; j < grid.length; j++) {
-      if (grid[i][j] === ".") {
+      if (grid[i][j] === Cell.TREE) {
+        const key = toKey([i, j]);
+
+        trees.push([i, j]);
+        lookup.add(key);
+      }
+    }
+  }
+
+  return { trees, lookup };
+}
+
+export function part1() {
+  return countSquares(isPossibleGridAlignedSquare);
+}
+
+export function part2() {
+  return countSquares(isPossibleRotatedSquare);
+}
+
+function countSquares(
+  isPossibleSquare: (x: [number, number], y: [number, number]) => boolean,
+) {
+  const { trees, lookup } = parseInput();
+
+  let count = 0;
+
+  for (let i = 0; i < trees.length; i++) {
+    for (let j = i + 1; j < trees.length; j++) {
+      if (!isPossibleSquare(trees[i], trees[j])) {
         continue;
       }
 
-      const bound = Math.min(grid.length - i, grid.length - j);
+      const x = trees[i][0];
+      const y = trees[i][1];
 
-      for (let n = 1; n < bound; n++) {
-        if (
-          grid[i + n]?.[j] === "#" &&
-          grid[i]?.[j + n] === "#" &&
-          grid[i + n]?.[j + n] === "#"
-        ) {
-          count++;
-        }
+      const dx = trees[j][0] - trees[i][0];
+      const dy = trees[j][1] - trees[i][1];
+
+      if (
+        lookup.has(toKey([x + dy, y - dx])) &&
+        lookup.has(toKey([x + dx + dy, y + dy - dx]))
+      ) {
+        count++;
       }
     }
   }
@@ -39,30 +71,10 @@ export function part1() {
   return count;
 }
 
-export function part2() {
-  const grid = parseInput();
+function isPossibleGridAlignedSquare(x: [number, number], y: [number, number]) {
+  return x[0] === y[0];
+}
 
-  let count = 0;
-
-  for (let i = 0; i < grid.length; i++) {
-    for (let j = 0; j < grid[i].length; j++) {
-      if (grid[i][j] === ".") {
-        continue;
-      }
-
-      for (let n = 1; n < grid.length; n++) {
-        for (let m = 0; m <= grid.length; m++) {
-          if (
-            grid[i + m]?.[j + n] === "#" &&
-            grid[i + n]?.[j - m] === "#" &&
-            grid[i + n + m]?.[j + n - m] === "#"
-          ) {
-            count++;
-          }
-        }
-      }
-    }
-  }
-
-  return count;
+function isPossibleRotatedSquare(x: [number, number], y: [number, number]) {
+  return x[0] <= y[0] && x[1] < y[1];
 }
