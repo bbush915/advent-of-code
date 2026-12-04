@@ -1,5 +1,7 @@
 import fs from "fs";
 
+import "@/utils/array";
+
 function parseInput() {
   return fs
     .readFileSync("src/inputs/2026/04/day.04.input.txt")
@@ -12,57 +14,42 @@ function parseInput() {
 export function part1() {
   const barcodes = parseInput();
 
-  let instructions = 0;
-
-  for (const barcode of barcodes) {
-    outer: for (let i = 0; i < barcode.length; i++) {
-      for (let j = 0; j <= i; j++) {
-        const characters = new Set<string>();
-
-        for (let k = 0; k < barcode.length; k += i + 1) {
-          if (barcode[j + k] && barcode[j + k] !== "?") {
-            characters.add(barcode[j + k]);
-          }
-        }
-
-        if (characters.size > 1) {
-          continue outer;
-        }
-      }
-
-      instructions += i + 1;
-      break;
-    }
-  }
-
-  return instructions;
+  return barcodes.map(getMinimumInstructions).sum();
 }
 
 export function part2() {
   const barcodes = parseInput();
 
-  const barcode = barcodes.flat();
+  return getMinimumInstructions(barcodes.flat());
+}
 
-  let instructions = 0;
+function getMinimumInstructions(barcode: string[]): number {
+  for (let i = 0; i < barcode.length; i++) {
+    let valid = true;
 
-  outer: for (let i = 0; i < barcode.length; i++) {
     for (let j = 0; j <= i; j++) {
       const characters = new Set<string>();
 
-      for (let k = 0; k < barcode.length; k += i + 1) {
-        if (barcode[j + k] && barcode[j + k] !== "?") {
+      let k = 0;
+
+      while (j + k < barcode.length) {
+        if (barcode[j + k] !== "?") {
           characters.add(barcode[j + k]);
         }
+
+        k += i + 1;
       }
 
       if (characters.size > 1) {
-        continue outer;
+        valid = false;
+        break;
       }
     }
 
-    instructions += i + 1;
-    break;
+    if (valid) {
+      return i + 1;
+    }
   }
 
-  return instructions;
+  throw new Error("unreachable");
 }
