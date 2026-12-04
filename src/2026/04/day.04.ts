@@ -24,10 +24,10 @@ export function part2() {
 }
 
 function getMinimumInstructions(barcode: string[]): number {
-  for (let i = 0; i < barcode.length; i++) {
+  for (let i = 1; i <= barcode.length - 1; i++) {
     let valid = true;
 
-    for (let j = 0; j <= i; j++) {
+    for (let j = 0; j < i; j++) {
       const characters = new Set<string>();
 
       let k = 0;
@@ -37,7 +37,7 @@ function getMinimumInstructions(barcode: string[]): number {
           characters.add(barcode[j + k]);
         }
 
-        k += i + 1;
+        k += i;
       }
 
       if (characters.size > 1) {
@@ -47,9 +47,9 @@ function getMinimumInstructions(barcode: string[]): number {
     }
 
     if (valid) {
-      return i + 1;
+      return i;
     }
   }
 
-  throw new Error("unreachable");
+  return barcode.length;
 }
